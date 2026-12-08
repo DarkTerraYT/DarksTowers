@@ -17,6 +17,7 @@ using Object = UnityEngine.Object;
 
 [assembly: MelonInfo(typeof(Main), ModHelperData.Name, ModHelperData.Version, ModHelperData.Author)]
 [assembly: MelonGame("Ninja Kiwi", "BloonsTD6")]
+[assembly: MelonGame("Ninja Kiwi", "BloonsTD6-Epic")]
 
 namespace DarksTowers;
 
@@ -41,28 +42,6 @@ public class Main : BloonsTD6Mod
         SceneManager.SetActiveScene(SceneManager.GetSceneByName("MainMenuWorld"));
         Instantiate("PlasmaSingularity", SceneManager.GetActiveScene().GetRootGameObjects()[0]!.transform,
             new Vector3(-85.4444f, -658.7502f, 65.3885f), Quaternion.Euler(14, 90, 0), true).transform.localScale = new Vector3(0.2f, 0.2f, 0.2f);
-    }
-
-    public class CustomTowerBehavior : TowerBehavior
-    {
-        
-    }
-    
-    public class CustomTowerBehaviorModel : TowerBehaviorModel
-    {
-
-
-        public CustomTowerBehaviorModel(string name) : base(name)
-        {
-            implementationType = Il2CppSystem.Type.GetType(nameof(CustomTowerBehavior));
-        }
-
-        public CustomTowerBehaviorModel(IntPtr pointer) : base(pointer) 
-        {
-            implementationType = Il2CppSystem.Type.GetType(nameof(CustomTowerBehavior));
-        }
-
-
     }
 
     public static Main GetInstance()
